@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Beruang Pintar Test</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: linear-gradient(180deg, #f6f8ff, #ffffff);
+    }
+    header {
+      background: linear-gradient(90deg, #4b7bec, #355fd7);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 500;
+    }
+    main {
+      padding: 24px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(75,123,236,0.08);
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: linear-gradient(90deg, #4b7bec, #355fd7);
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 16px;
+      box-shadow: 0 6px 16px rgba(75,123,236,0.12);
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #355fd7, #4b7bec);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐻 Beruang Pintar Test</h1>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Kuis</a>
+      <a href="#" onclick="logout()">Keluar</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 id="greeting">Selamat Datang!</h2>
+      <p>Silakan pilih menu di atas untuk mulai belajar atau mengerjakan kuis.</p>
+      <a href="#" class="btn">Mulai Kuis</a>
+    </div>
+  </main>
+
+  <script>
+    // Ambil nama user dari localStorage (disimpan saat login/daftar)
+    const username = localStorage.getItem("username");
+    if (username) {
+      document.getElementById("greeting").textContent = "Selamat Datang, " + username + "!";
+    } else {
+      // Kalau tidak ada username, kembali ke login
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("username");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
